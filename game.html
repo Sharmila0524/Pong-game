@@ -1,0 +1,53 @@
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="game.css">
+	</head>
+	<body>
+		<div id="board">
+			<div id="status">
+				<div class="info-box">player</div>
+				<div class="info-box"><span id="user-score">0</span>&nbsp-&nbsp<span id="computer-score">0</span></div>
+				<div class="info-box">PC</div>
+			</div>
+			<div id="arena">
+				<div class="arena-member" id="player"></div>
+				<div class="arena-member" id="ball">&nbsp;</div>
+				<div class="arena-member" id="cubuk">&nbsp;</div>
+				<div class="arena-member" id="computer"></div>
+				<div class="arena-member" id="gameover">game over</div>
+			</div>
+			<button id="endGameBtn">End Game</button>
+		</div>
+	</body>
+	<script>
+  document.getElementById("endGameBtn").addEventListener("click", () => {
+    window.location.href = "index.html"; // Redirect to index
+	// Example: At the end of your game or on clicking "End Game"
+let currentScore = 12; // Use your actual game score variable
+
+// Get existing scores array or start a new one
+let scoreHistory = JSON.parse(localStorage.getItem("pongScoreHistory")) || [];
+
+// Add the new score with a timestamp
+scoreHistory.push({
+  score: currentScore,
+  time: new Date().toLocaleString()
+});
+
+// Save it back to localStorage
+localStorage.setItem("pongScoreHistory", JSON.stringify(scoreHistory));
+
+// Then redirect to index.html
+window.location.href = "index.html";
+
+  });
+</script>
+
+	<script
+  src="https://code.jquery.com/jquery-3.5.1.js"
+  integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc="
+  crossorigin="anonymous"></script>
+  <script src="game.js"></script>
+</html>

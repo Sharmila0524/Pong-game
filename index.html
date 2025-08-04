@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pong Game - Home</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Pong Game</h1>
+    
+    <div class="score-box">
+      <h2>Previous Scores</h2>
+      <ul id="scoreList"></ul>
+    </div>
+    
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <script>
+    // Show all previous scores
+    document.addEventListener("DOMContentLoaded", () => {
+      const scoreListElement = document.getElementById("scoreList");
+      const history = JSON.parse(localStorage.getItem("pongScoreHistory")) || [];
+
+      if (history.length === 0) {
+        scoreListElement.innerHTML = "<li>No scores yet.</li>";
+      } else {
+        // Show latest scores first
+        history.reverse().forEach((entry, index) => {
+          const li = document.createElement("li");
+          li.textContent = `Score: ${entry.score} - ${entry.time}`;
+          scoreListElement.appendChild(li);
+        });
+      }
+    });
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      window.location.href = "game.html";
+    });
+  </script>
+</body>
+</html>

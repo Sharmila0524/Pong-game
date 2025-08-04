@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Balsamiq Sans', cursive;
+}
+
+#board{
+    background-color: rgb(43, 28, 77);
+    width: 800px;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+}
+#status{
+    background-color: #266b6c;
+    flex:1;
+    display: flex;
+}
+#arena{
+    flex:8;
+    display: flex;
+    position: relative;
+    background: radial-gradient(circle, rgb(36, 128, 129) 0%, rgb(46, 135, 89) 19%);
+}
+.info-box{
+    flex:1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.arena-member{
+    position: absolute;
+}
+.arena-member:nth-child(1),.arena-member:nth-child(4){
+    width: 15px;
+    height: 100px;
+    background-color: #e3e9ea;
+    border-radius: 5px;
+}
+.arena-member:nth-child(3){
+    height: 100%;
+    background-color: #fff;
+    left: 50%;
+    transform:  translateX(-50%)
+}
+.arena-member:nth-child(5){
+    width: 100%;
+    height: 100%;
+    background-color: rgb(15, 90, 120);
+    z-index: 6;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+#endGameBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  font-size: 16px;
+  background-color: #64211c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+#endGameBtn:hover {
+  background-color: #d32f2f;
+}

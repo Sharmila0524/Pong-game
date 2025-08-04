@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #1a1a1a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  background: #2c2c2c;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.score-box {
+  margin: 20px 0;
+}
+
+#startBtn {
+  padding: 10px 20px;
+  font-size: 18px;
+  background: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#startBtn:hover {
+  background: #0097a7;
+}
+
+#scoreList {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#scoreList li {
+  background-color: #3a3a3a;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+}
